@@ -1,0 +1,97 @@
+#include <iostream>;
+#include <ctime>;
+#include <Windows.h>;
+using namespace std;
+
+int main() {
+	SetConsoleCP(65001);
+	SetConsoleOutputCP(65001);
+	srand(time(NULL));
+	const int mapsizeX = 3;
+	const int mapsizeY = 4;
+	int choice;
+	int arr[mapsizeX][mapsizeY]{
+		rand() % 49 + 0, rand() % 49 + 0, rand() % 49 + 0, rand() % 49 + 0,
+		rand() % 49 + 0, rand() % 49 + 0, rand() % 49 + 0, rand() % 49 + 0,
+		rand() % 49 + 0, rand() % 49 + 0, rand() % 49 + 0, rand() % 49 + 0
+	};
+	for (int i = 0; i < mapsizeX; i++) {
+		for (int j = 0; j < mapsizeY; j++) {
+			cout << arr[i][j] << " ";
+		}
+		cout << endl;
+	}
+	cout << "способы соритровки:" << endl;
+	cout << "[1] - по возрастанию" << endl;
+	cout << "[2] - по убыванию" << endl;
+	cout << "выбери способ сортировки: ";
+	cin >> choice;
+
+	for (int i = 0; i < 12; i++) {
+		for (int j = 0; j < mapsizeX; j++) {
+			for (int k = 0; k < mapsizeY - 1; k++) {
+
+				if (arr[j][k] < arr[j][k + 1]) {
+					int buf = arr[j][k];
+					arr[j][k] = arr[j][k + 1];
+					arr[j][k + 1] = buf;
+				}
+				if (arr[j][k] < arr[j + 1][k]) {
+					int buf = arr[j][k];
+					arr[j][k] = arr[j + 1][k];
+					arr[j + 1][k] = buf;
+				}
+			}
+		}
+		cout << endl;
+	}
+	//while (arr[0][mapsizeY] < arr[1][mapsizeY]) {
+
+	//	for (int i = 0; i < mapsizeX; i++) {
+	//		for (int j = 0; j < mapsizeY - 1; j++) {
+	//			if (arr[i][j] > arr[i + 1][j]) {
+	//				int buf = arr[i][j];
+	//				arr[i][j] = arr[i + 1][j];
+	//				arr[i + 1][j] = buf;
+	//			}
+	//		}
+	//	}
+	//}
+	//for (int n = 0; n < 3; n++) {
+	//	int buf = arr[n][mapsizeY];
+	//	arr[n][mapsizeY] = arr[n+1][mapsizeY];
+	//	arr[n][mapsizeY] = buf;
+	//}
+
+	//for (int i = 0; i < mapsizeX; i++) {
+	//	for (int j = 0; j < mapsizeY - 1; j++) {
+	//		if (arr[i][j] < arr[i + 1][j]) {
+	//			int buf = arr[i][j];
+	//			arr[i][j] = arr[i + 1][j];
+	//			arr[i + 1][j] = buf;
+	//		}
+	//		else if (arr[i][j] < arr[i][j + 1]) {
+	//			int buf = arr[i][j];
+	//			arr[i][j] = arr[i][j + 1];
+	//			arr[i][j + 1] = buf;
+	//		}
+	//	}
+	//	cout << endl;
+	//}
+
+	for (int i = 0; i < mapsizeX; i++) {
+		for (int j = 0; j < mapsizeY; j++) {
+			cout << arr[i][j] << " ";
+		}
+		cout << endl;
+	}
+	//for (int i = 0; i < a; i++) {
+	//	for (int j = 0; j < a - 1; i++) {
+	//		if (arr[j] < arr[j + 1]) {
+	//			int buf = arr[j];
+	//			arr[j] = arr[j + 1];
+	//			arr[j + 1] = buf;
+	//		}
+	//	}
+	//}
+}
